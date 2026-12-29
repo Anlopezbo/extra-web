@@ -67,7 +67,7 @@ export default function CentroDocumentosPage() {
           <nav aria-label="Ruta de navegación" className="flex h-12 items-center gap-2 overflow-x-auto whitespace-nowrap text-xs text-slate-500">
             <Link href="/" className="hover:text-[#29156f]">Inicio</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/transparencia" className="hover:text-[#29156f]">Transparencia</Link>
+            <span className="font-semibold text-[#29156f]">Transparencia</span>
             <span aria-hidden="true">/</span>
             <span className="font-semibold text-[#29156f]">Centro de documentos</span>
           </nav>
@@ -131,8 +131,8 @@ export default function CentroDocumentosPage() {
               <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Conoce más sobre la gestión del EXTRA.</h2>
               <p className="mt-3 text-sm leading-6 text-white/70">Consulta la sección de transparencia y sus contenidos institucionales.</p>
             </div>
-            <Link href="/transparencia" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#f6d331] px-5 py-3 text-xs font-black text-[#21105d] transition hover:bg-yellow-300 lg:mt-0 lg:shrink-0">
-              Ir a transparencia <ArrowRight className="size-4" />
+            <Link href="/transparencia/informacion-institucional" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#f6d331] px-5 py-3 text-xs font-black text-[#21105d] transition hover:bg-yellow-300 lg:mt-0 lg:shrink-0">
+              Ver información institucional <ArrowRight className="size-4" />
             </Link>
           </div>
         </Container>

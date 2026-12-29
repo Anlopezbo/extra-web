@@ -130,8 +130,8 @@ export default function DirectorioPage() {
               <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Estamos para atenderte.</h2>
               <p className="mt-3 text-sm leading-6 text-white/70">Encuentra otros canales de atención ciudadana del EXTRA.</p>
             </div>
-            <Link href="/atencion" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#f6d331] px-5 py-3 text-xs font-black text-[#21105d] transition hover:bg-yellow-300 lg:mt-0 lg:shrink-0">
-              Atención al ciudadano <ArrowRight className="size-4" />
+            <Link href="/atencion/pqrsd" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#f6d331] px-5 py-3 text-xs font-black text-[#21105d] transition hover:bg-yellow-300 lg:mt-0 lg:shrink-0">
+              PQRSD <ArrowRight className="size-4" />
             </Link>
           </div>
         </Container>
