@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Extra Web
 
-## Getting Started
+Frontend del Sorteo Extraordinario de Colombia. El entorno de desarrollo usa Docker Compose para que no sea necesario instalar Node.js ni npm en el computador anfitrión.
 
-First, run the development server:
+## Requisitos
+
+- Docker Desktop instalado y en ejecución, con contenedores Linux habilitados.
+- Docker Compose v2 (incluido en Docker Desktop).
+
+## Iniciar en desarrollo
+
+Desde la raíz del repositorio:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). El contenedor instala las dependencias con `npm ci` usando `package-lock.json` y arranca Next.js en modo desarrollo. Los cambios en el código se reflejan en caliente.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para detener el servidor, presiona `Ctrl+C`. También puedes detener el servicio con:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker compose down
+```
 
-## Learn More
+Las dependencias de Node y la caché de Next.js quedan en volúmenes Docker, separados de la carpeta del código. Si se modifica `package.json` o `package-lock.json`, reinicia el contenedor para que `npm ci` sincronice las dependencias:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker compose down
+docker compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Comandos útiles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+docker compose exec web npm run lint
+docker compose exec web npm run build
+```
 
-## Deploy on Vercel
+## Variables de entorno
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No hay variables de entorno requeridas actualmente. Los archivos `.env*` se excluyen del contexto de construcción de Docker para evitar incorporarlos a la imagen. Si se añaden variables para el desarrollo local, configúralas en Compose o monta el archivo de forma explícita.
